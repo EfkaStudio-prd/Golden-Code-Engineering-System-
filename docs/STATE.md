@@ -15,6 +15,7 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | golden-bridge-mcp | PASS | 2026-12-14 MCP server zero-deps + bundle terpasang; `mcp__golden__sandbox_run/verify/rea_status` hidup di DSH; boundary teruji dari jalur penuh (RO, C-HIDDEN, NET-BLOCKED) | — | `docs/evidence/phase-d-2026-12-14/` |
 | plugin-shortlist-audit | DONE | 2026-12-14 gstack = referensi pola (bukan plugin); verification-receipt = source tak terbaca; context-mode = ditunda (YAGNI); 0 plugin terpasang | — | `docs/decisions/0005` |
 | opencode-upgrade | DONE | 2026-12-14 jalur resmi `opencode upgrade`: 2.5.1 sudah terbaru; EES doctor 13 PASS / 0 FAIL | — | `docs/decisions/0005` |
+| mini-swe-agent-subagent | PASS | 2026-12-14 mini 2.4.6 di WSL; wrapper `worker/mini/mini-run.sh`; key via WSLENV tanpa salinan di WSL; task 2/2 PASS | hanya untuk repo terpercaya (bukan sandbox) | `docs/decisions/0006`, `docs/evidence/phase-e-2026-12-14/` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -22,15 +23,15 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 
 ## Now
 
-**Fase D selesai** — jembatan MCP hidup: DSH memanggil WSL lewat `mcp__golden__*`
-(sandbox_run / verify / rea_status). Aset: `worker/golden-bridge/server.mjs`,
-`dsh-bundles/golden-bridge/`. Rollback: `plugin_manager remove_bundle @local/golden-bridge-mcp`.
+**Fase D + E selesai** — jembatan MCP hidup (`mcp__golden__*`) dan **mini-swe-agent 2.4.6**
+terpasang sebagai subagent WSL (loop test/fix/CI-CD di repo terpercaya; key via WSLENV, tanpa
+salinan di WSL). Pembagian kerja agent ada di `docs/decisions/0006`.
 
 ## Next three actions
 
-1. Kasus RE pertama lewat pipeline baru (`re-intake` → `mcp__golden__sandbox_run` → REA) — butuh target dari user.
-2. `doctor.ps1` anti-drift: cek REA versi+doctor, podman rootless, image digest, bundle golden-bridge, skills 4/4, git remote.
-3. Bila konteks mulai penuh di kerja harian: pasang `context-mode` (MCP server mode saja) sesuai ADR 0003.
+1. `doctor.ps1` anti-drift: cek REA versi+doctor, podman rootless + digest, bundle golden-bridge, skills 4/4, mini, git remote.
+2. Kasus RE pertama lewat pipeline baru (`re-intake` → `mcp__golden__sandbox_run` → REA) — butuh target dari user.
+3. Adopsi pola EES (`playbooks/`, `prompts/`, `teams/`) ke `skills/` saat ada kebutuhan nyata.
 
 ## Terpasang (terverifikasi)
 
