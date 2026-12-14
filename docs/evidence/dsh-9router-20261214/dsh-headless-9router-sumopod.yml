@@ -1,0 +1,22 @@
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: routerku
+    model: sumopod/glm-5.3-flash
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      routerku:
+        displayName: 9Router
+        apiKeyEnv: ROUTERKU_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:20128/v1
+        defaultMaxTokens: 32768
+        models:
+          - id: plan
+            name: plan
+            contextWindow: 128000
+          - id: sumopod/glm-5.3-flash
+            name: sumopod/glm-5.3-flash
+            contextWindow: 1000000
