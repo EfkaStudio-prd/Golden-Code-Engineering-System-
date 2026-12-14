@@ -1,0 +1,34 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Log & temp
+*.log
+*.tmp
+/tmp/
+
+# Rahasia — jangan pernah masuk repo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Artefak berat
+*.zip
+*.7z
+*.tar
+*.gz
+cases/*/original/
+cases/*/work/
+worker/dist/
