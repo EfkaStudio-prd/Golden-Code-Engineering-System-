@@ -13,6 +13,8 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | sandbox-run-wrapper | PASS | 2026-12-14 `worker/sandbox-run.sh` diuji 4/4: echo, RO rootfs, mount ro, net block | — | `docs/evidence/phase-c-2026-12-14/verify-20261214-sandbox-run.md` |
 | context-mode-audit-source | PASS | 2026-12-14 source 25.7k baris: tanpa lifecycle script, spawn hanya di setup engine; pakai MCP server mode saja | — | `docs/decisions/0003` |
 | golden-bridge-mcp | PASS | 2026-12-14 MCP server zero-deps + bundle terpasang; `mcp__golden__sandbox_run/verify/rea_status` hidup di DSH; boundary teruji dari jalur penuh (RO, C-HIDDEN, NET-BLOCKED) | — | `docs/evidence/phase-d-2026-12-14/` |
+| plugin-shortlist-audit | DONE | 2026-12-14 gstack = referensi pola (bukan plugin); verification-receipt = source tak terbaca; context-mode = ditunda (YAGNI); 0 plugin terpasang | — | `docs/decisions/0005` |
+| opencode-upgrade | DONE | 2026-12-14 jalur resmi `opencode upgrade`: 2.5.1 sudah terbaru; EES doctor 13 PASS / 0 FAIL | — | `docs/decisions/0005` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -26,9 +28,9 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 
 ## Next three actions
 
-1. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
-2. Verifikasi jalur upgrade opencode v2.5.1 (paket npm `opencode-ai` masih lini v1).
-3. Kasus RE pertama lewat jalur baru (uji nyata pipeline `re-intake` → `rea_status` → `sandbox_run`).
+1. Kasus RE pertama lewat pipeline baru (`re-intake` → `mcp__golden__sandbox_run` → REA) — butuh target dari user.
+2. `doctor.ps1` anti-drift: cek REA versi+doctor, podman rootless, image digest, bundle golden-bridge, skills 4/4, git remote.
+3. Bila konteks mulai penuh di kerja harian: pasang `context-mode` (MCP server mode saja) sesuai ADR 0003.
 
 ## Terpasang (terverifikasi)
 
