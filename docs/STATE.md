@@ -12,6 +12,7 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | podman-boundary | PASS | 2026-12-14 container: RO-OK, TMPFS-OK, C-HIDDEN, NET-BLOCKED pada image pinned | — | `docs/evidence/phase-c-2026-12-14/` |
 | sandbox-run-wrapper | PASS | 2026-12-14 `worker/sandbox-run.sh` diuji 4/4: echo, RO rootfs, mount ro, net block | — | `docs/evidence/phase-c-2026-12-14/verify-20261214-sandbox-run.md` |
 | context-mode-audit-source | PASS | 2026-12-14 source 25.7k baris: tanpa lifecycle script, spawn hanya di setup engine; pakai MCP server mode saja | — | `docs/decisions/0003` |
+| golden-bridge-mcp | PASS | 2026-12-14 MCP server zero-deps + bundle terpasang; `mcp__golden__sandbox_run/verify/rea_status` hidup di DSH; boundary teruji dari jalur penuh (RO, C-HIDDEN, NET-BLOCKED) | — | `docs/evidence/phase-d-2026-12-14/` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -19,15 +20,15 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 
 ## Now
 
-Execution plane = **Ubuntu-24.04 yang ada** (pilihan user). Isolasi kode tak dikenal lewat
-container podman (ADR 0004) — batasnya teruji: `C-HIDDEN`, `NET-BLOCKED`, read-only rootfs.
-Berikutnya: audit plugin dan MCP bridge `sandbox_run`.
+**Fase D selesai** — jembatan MCP hidup: DSH memanggil WSL lewat `mcp__golden__*`
+(sandbox_run / verify / rea_status). Aset: `worker/golden-bridge/server.mjs`,
+`dsh-bundles/golden-bridge/`. Rollback: `plugin_manager remove_bundle @local/golden-bridge-mcp`.
 
 ## Next three actions
 
-1. Bangun MCP server kecil `golden-bridge` di WSL: tool `sandbox_run` (panggil `worker/sandbox-run.sh`), `verify`, `rea_status` — register ke profil DSH.
-2. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
-3. Verifikasi jalur upgrade opencode v2.5.1 (paket npm `opencode-ai` masih lini v1).
+1. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
+2. Verifikasi jalur upgrade opencode v2.5.1 (paket npm `opencode-ai` masih lini v1).
+3. Kasus RE pertama lewat jalur baru (uji nyata pipeline `re-intake` → `rea_status` → `sandbox_run`).
 
 ## Terpasang (terverifikasi)
 

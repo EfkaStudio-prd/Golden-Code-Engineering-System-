@@ -1,0 +1,8 @@
+{
+  "name": "@local/golden-bridge-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP bridge: DSH -> WSL golden-bridge server (sandbox_run, verify, rea_status). Config-only bundle.",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,12 @@
+- insert:
+    - id: golden-bridge
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: golden
+        transport: stdio
+        command: 'C:\Windows\System32\wsl.exe'
+        args:
+          - '-e'
+          - '/home/efka/.local/bin/node'
+          - '/mnt/c/Users/Pongo/Documents/Golden-Code-Engineering-System/worker/golden-bridge/server.mjs'
+        failOnStartupError: true
