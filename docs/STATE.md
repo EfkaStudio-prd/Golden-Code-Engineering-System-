@@ -1,24 +1,28 @@
 # STATE
 
-Last updated: 2026-12-14 by DSH (lead) — inisialisasi Golden Code Engineering System.
+Last updated: 2026-12-14 by DSH (lead) — fase B: aturan global + 4 skill.
 
 | Item | Gate/status | Perubahan terakhir | Pertanyaan terbuka | Bukti |
 |---|---|---|---|---|
 | repo-bootstrap | DONE | 2026-12-14 repo kosong di-clone, fondasi ditulis, commit pertama | — | commit pertama |
 | rea-upgrade-7.1.0 | PASS | 2026-12-14 `npm i -g --prefix ~/.local rea-agents@7.1.0`; self-test 285 tool, 6 prompt, digest cocok | frida install-script belum diizinkan | `rea mcp doctor` (log sesi 2026-12-14) |
+| global-agents | PASS | 2026-12-14 `~/.dsh/AGENTS.md` ditulis dan termuat di sesi berjalan | — | `docs/evidence/phase-b-2026-12-14/` |
+| skills-install | PASS | 2026-12-14 4 skill dipasang sebagai junction ke repo; katalog 61 → 65 dan dikenali DSH | — | `docs/evidence/phase-b-2026-12-14/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
 | dsh-hardening | PLANNED | 2026-12-14 rencana P0–P6 | preset izin default | `plan-dsh-hardening-2026-12-13.md` |
 | plugin-community | TODO | 2026-12-14 semua repo terverifikasi ada | pilih ≤5 plugin, audit dulu | daftar di `docs/decisions/0002` |
 
 ## Now
 
-Fondasi sistem ditegakkan. Langkah berikutnya membangun **execution plane** dan **lapisan memori**.
+Fase A (repo + REA) dan fase B (aturan global + 4 skill) selesai dan terverifikasi.
+Berikutnya: execution plane (fase C) dan audit satu plugin (fase F), keduanya menunggu keputusan user
+soal distro worker dan plugin pertama.
 
 ## Next three actions
 
-1. Bootstrap execution plane: distro `worker` (automount off, interop off, podman rootless, image pinned) — H1.
-2. Pasang `~/.dsh/AGENTS.md` yang menunjuk ke repo ini, lalu uji di sesi baru — P1.
-3. Audit shortlist plugin komunitas (context-mode, verification-receipt, project-memory, protect-files) sebelum satu pun dipasang.
+1. Siapkan `worker/bootstrap.sh` (automount off, interop off, podman rootless, image pinned) — tulis dulu, jalankan setelah user memilih distro terpisah atau yang ada.
+2. Audit `mksglu/context-mode` secara read-only: baca source, cek lisensi, cek apa yang dijalankan saat startup, lalu beri verdict.
+3. Tentukan jalur upgrade opencode: paket npm `opencode-ai` 1.19.6 adalah lini v1, sedangkan yang terpasang v2.5.1 — verifikasi mekanisme resmi sebelum menyentuh.
 
 ## Terpasang (terverifikasi)
 
