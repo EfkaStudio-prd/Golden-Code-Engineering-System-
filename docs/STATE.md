@@ -10,6 +10,8 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | skills-install | PASS | 2026-12-14 4 skill dipasang sebagai junction ke repo; katalog 61 → 65 dan dikenali DSH | — | `docs/evidence/phase-b-2026-12-14/` |
 | worker-bootstrap | PASS | 2026-12-14 user pilih distro yang ada; isolasi via podman container, wsl.conf tidak diubah | — | `worker/`, `docs/decisions/0004` |
 | podman-boundary | PASS | 2026-12-14 container: RO-OK, TMPFS-OK, C-HIDDEN, NET-BLOCKED pada image pinned | — | `docs/evidence/phase-c-2026-12-14/` |
+| sandbox-run-wrapper | PASS | 2026-12-14 `worker/sandbox-run.sh` diuji 4/4: echo, RO rootfs, mount ro, net block | — | `docs/evidence/phase-c-2026-12-14/verify-20261214-sandbox-run.md` |
+| context-mode-audit-source | PASS | 2026-12-14 source 25.7k baris: tanpa lifecycle script, spawn hanya di setup engine; pakai MCP server mode saja | — | `docs/decisions/0003` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -23,9 +25,9 @@ Berikutnya: audit plugin dan MCP bridge `sandbox_run`.
 
 ## Next three actions
 
-1. Audit `mksglu/context-mode` sampai level source (bukan hanya package.json), lalu uji install.
-2. Bangun MCP bridge bertipe `sandbox_run` di WSL (wrapper podman pinned + network none + read-only) sebagai jembatan resmi Windows→WSL.
-3. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
+1. Bangun MCP server kecil `golden-bridge` di WSL: tool `sandbox_run` (panggil `worker/sandbox-run.sh`), `verify`, `rea_status` — register ke profil DSH.
+2. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
+3. Verifikasi jalur upgrade opencode v2.5.1 (paket npm `opencode-ai` masih lini v1).
 
 ## Terpasang (terverifikasi)
 

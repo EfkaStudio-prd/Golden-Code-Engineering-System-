@@ -50,8 +50,17 @@ Engine: Node >= 24.15.0
 - FTS5 SQLite (berjalan saat sesi aktif).
 - Tidak memuat seluruh kode ke konteks; output tool dibatasi.
 
-## Verdict
+## Audit level source (2026-12-14, commit `c2cc3fa`)
 
-**PASS** — masuk shortlist. Elastis-2.0 harus diakui di perusahaan, tapi untuk personal/devops OK.
+- 25.726 baris TS di `src/`, aktif (push hari ini).
+- **Tidak ada lifecycle script** (`preinstall`/`postinstall` tidak ada; build/gate/e2e manual saja).
+- `child_process.spawn` hanya di `src/setup/` (engine setup) dan `src/entries/cli.ts` — wajar untuk
+  tool yang memasang hook; tidak ada `fetch(` ke jaringan eksternal di jalur server.
+- Catatan risiko: setup engine-nya menulis config/hook untuk **11 CLI agent** (codex, gemini,
+  kiro, copilot, opencode, …). Untuk DSH, pakai **hanya mode MCP server** (`src/entries/server.ts`);
+  jangan jalankan setup engine lintas agent.
 
-Catat di `docs/TOOLS.md` sebagai kandidat plugin pertama.
+## Verdict final
+
+**PASS dengan batasan** — masuk shortlist. Bila dipasang: mode MCP server saja, tanpa setup engine;
+rollback = hapus bundle + periksa config agent yang tersentuh.
