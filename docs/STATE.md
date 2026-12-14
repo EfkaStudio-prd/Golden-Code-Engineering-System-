@@ -8,7 +8,8 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | rea-upgrade-7.1.0 | PASS | 2026-12-14 `npm i -g --prefix ~/.local rea-agents@7.1.0`; self-test 285 tool, 6 prompt, digest cocok | frida install-script belum diizinkan | `rea mcp doctor` (log sesi) |
 | global-agents | PASS | 2026-12-14 `~/.dsh/AGENTS.md` ditulis dan termuat di sesi berjalan | — | `docs/evidence/phase-b-2026-12-14/` |
 | skills-install | PASS | 2026-12-14 4 skill dipasang sebagai junction ke repo; katalog 61 → 65 dan dikenali DSH | — | `docs/evidence/phase-b-2026-12-14/` |
-| worker-bootstrap | PASS | 2026-12-14 `worker/bootstrap.sh` ditulis; script untuk distro worker terpisah, automount/interop off | distro terpisah vs yang ada | `worker/`, commit `4532f5a` |
+| worker-bootstrap | PASS | 2026-12-14 user pilih distro yang ada; isolasi via podman container, wsl.conf tidak diubah | — | `worker/`, `docs/decisions/0004` |
+| podman-boundary | PASS | 2026-12-14 container: RO-OK, TMPFS-OK, C-HIDDEN, NET-BLOCKED pada image pinned | — | `docs/evidence/phase-c-2026-12-14/` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -16,15 +17,15 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 
 ## Now
 
-- Fase A (repo + foundation) dan fase B (global rules + 4 skill + 9Router local) **selesai**.
-- `worker/bootstrap.sh` **siap dijalankan** — user harus memilih: distro terpisah `worker` atau gunakan Ubuntu-24.04 yang ada.
-- Audit `context-mode` **PASS** (lisensi Elastic-2.0 OK untuk personal/devops).
+Execution plane = **Ubuntu-24.04 yang ada** (pilihan user). Isolasi kode tak dikenal lewat
+container podman (ADR 0004) — batasnya teruji: `C-HIDDEN`, `NET-BLOCKED`, read-only rootfs.
+Berikutnya: audit plugin dan MCP bridge `sandbox_run`.
 
 ## Next three actions
 
-1. Jalankan `worker/bootstrap.sh` untuk membuat distro `worker` — user sudah setuju, saya eksekusi.
-2. Audit `mksglu/context-mode` lengkap (source + install test).
-3. Audit plugin berikutnya dari shortlist: `garrytan/gstack` (review/QA) atau `030611/dsh-verification-receipt` (bukti).
+1. Audit `mksglu/context-mode` sampai level source (bukan hanya package.json), lalu uji install.
+2. Bangun MCP bridge bertipe `sandbox_run` di WSL (wrapper podman pinned + network none + read-only) sebagai jembatan resmi Windows→WSL.
+3. Audit plugin shortlist berikutnya: `garrytan/gstack` atau `030611/dsh-verification-receipt`.
 
 ## Terpasang (terverifikasi)
 

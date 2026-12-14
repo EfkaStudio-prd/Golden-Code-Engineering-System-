@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# HATI-HATI (ADR 0004): skrip ini JANGAN dijalankan di distro bersama sekarang —
+# automount off mematahkan git bridge (repo di C:, SSH key hanya di WSL), dan
+# ini juga distro harian user. Isolasi kode tak dikenal = container podman
+# (--network none --read-only --tmpfs /tmp, image pinned).
+# Skrip ini hanya relevan bila kelak ada distro `worker` terpisah.
 # Hardening Ubuntu-24.04 untuk execution plane (worker)
 # Ini distro yang sama dengan distro utama — jadi automount/interop dimatikan
 
