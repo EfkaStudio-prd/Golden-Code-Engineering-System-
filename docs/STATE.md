@@ -17,6 +17,7 @@ Last updated: 2026-12-15 by agent (opencode) — DSH di-uninstall atas permintaa
 | opencode-upgrade | DONE | 2026-12-14 jalur resmi `opencode upgrade`: 2.5.1 sudah terbaru; EES doctor 13 PASS / 0 FAIL | — | `docs/decisions/0005` |
 | mini-swe-agent-subagent | PASS | 2026-12-14 mini 2.4.6 di WSL; wrapper `worker/mini/mini-run.sh`; key via WSLENV tanpa salinan di WSL; task 2/2 PASS | hanya untuk repo terpercaya (bukan sandbox) | `docs/decisions/0006`, `docs/evidence/phase-e-2026-12-14/` |
 | harness-landscape-tools | PASS (install/CLI) | 2026-12-15 Agent Reach 1.6.2 + Browser Use 1.0.12 di WSL; Agent Reach setup selesai | kanal reach online + browser/CDP task belum diuji | `docs/decisions/0007-harness-landscape-adoption.md`, `docs/evidence/harness-tools-install/2026-12-15.md` |
+| multi-harness-ecosystem | DONE | 2026-12-15 `tools/install-golden.sh` + `INSTALL.md` (1 prompt copy-paste); 67 skill ter-link + plugin Superpowers + gstack (opencode) + specify-cli 1.5.0; REA 7.1.0 sudah latest, registrasi di-refresh, doctor healthy | harness codex/claude/pi/cursor/copilot/gemini belum teruji di mesin ini; sandcastle/openai-agents vendor-ref | `docs/decisions/0009-multi-harness-ecosystem.md`, `INSTALL.md`, `vendor/manifest.json` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
 | dsh-uninstall | DONE | 2026-12-15 app DSH (`0.3.0-rc.2`), `~/.dsh`, dan runtime Electron dihapus; env `ROUTERKU_API_KEY` + key 9Router khusus DSH (`dsh-windows-2026-12`) dicabut; `~/.dsh` dibackup ke `~/backups/dsh-uninstall-20261215T0815/`. OpenCode + 9Router tetap aktif | rollback hanya dari backup | `docs/evidence/dsh-uninstall-20261215/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
@@ -27,7 +28,8 @@ Last updated: 2026-12-15 by agent (opencode) — DSH di-uninstall atas permintaa
 **DSH sudah di-uninstall** — orkestrator utama sekarang OpenCode di WSL (tetap pakai 9Router).
 **Fase D + E selesai sebelumnya** — jembatan MCP (`mcp__golden__*`) dan **mini-swe-agent 2.4.6**
 terpasang sebagai subagent WSL. Pembagian kerja agent ada di `docs/decisions/0006`; penggantian
-DSH tercatat di `docs/decisions/0008`.
+DSH tercatat di `docs/decisions/0008`. Sistem kini terpasang sebagai paket
+multi-harness yang bisa diinstall siapa pun lewat `INSTALL.md` (`docs/decisions/0009`).
 
 ## Next three actions
 
@@ -40,8 +42,10 @@ DSH tercatat di `docs/decisions/0008`.
 
 | Tool | Versi | Lokasi | Catatan |
 |---|---|---|---|
-| REA | 7.1.0 | WSL `~/.local` | 285 tool MCP, protocol 2025-11-25 |
-| Opencode | 2.5.1 | WSL `~/.opencode/bin` | kit EES 2.0.0-rc.1 |
+| REA | 7.1.0 | WSL `~/.local` | 285 tool MCP, protocol 2025-11-25; registrasi opencode di-refresh 2026-12-15 |
+| Opencode | 2.5.1 | WSL `~/.opencode/bin` | kit EES 2.0.0-rc.1 + ekosistem multi-harness (103 direktori skill) |
+| spec-kit CLI | 1.5.0 (uv tool) | WSL | `specify` SDD lintas-harness |
+| Superpowers + gstack | plugin git `522986da` / 1.111.7.0 | WSL opencode | gstack browser off (`--no-browser`) |
 | podman | 4.9.3 rootless | WSL | alpine digest pinned |
 | Ghidra | 12.2 | WSL `~/.ees/runtime` | headless teruji |
 | JADX | 1.5.7 | WSL `~/.ees/runtime` | MCP bridge teruji |

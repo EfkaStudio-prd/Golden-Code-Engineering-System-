@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-15",
+  "note": "Pin HEAD saat audit 2026-12-15. Clone hidup di ~/.local/share/golden/vendor (di luar repo); repo ini hanya menyimpan manifest + keputusan. Update = naikkan sha di sini + di tools/install-golden.sh, lalu jalankan ulang installer.",
+  "repos": [
+    {"name": "spec-kit", "repo": "https://github.com/github/spec-kit", "sha": "88a1d6ca2c67abb2b0069bd3e77b1d869582a76d", "license": "MIT", "verdict": "cli", "install": "uv tool install specify-cli (terpasang 1.5.0)"},
+    {"name": "mattpocock/skills", "repo": "https://github.com/mattpocock/skills", "sha": "665a2d04a818b88e57e5f535f958794134857c25", "license": "MIT (lihat repo)", "verdict": "skill-link", "install": "skills/engineering + skills/productivity di-link ke direktori skill harness"},
+    {"name": "mattpocock/sandcastle", "repo": "https://github.com/mattpocock/sandcastle", "sha": "7018896fad02cd3211259102f38b228edd5a1a72", "license": "MIT", "verdict": "vendor-ref", "install": "clone referensi; adopsi runtime ditunda (pilot worker/) — lihat ADR 0009"},
+    {"name": "obra/superpowers", "repo": "https://github.com/obra/superpowers", "sha": "522986dabe61efd8bee711a6ffe30df679cf6195", "license": "MIT", "verdict": "plugin", "install": "plugin resmi per harness (opencode: git plugin; pi: pi install; codex/claude: marketplace)"},
+    {"name": "anthropics/skills", "repo": "https://github.com/anthropics/skills", "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0", "license": "Apache-2.0", "verdict": "skill-link", "install": "subset terkurasi: docx pdf pptx xlsx skill-creator mcp-builder webapp-testing frontend-design"},
+    {"name": "garrytan/gstack", "repo": "https://github.com/garrytan/gstack", "sha": "a95ff956a7d9a0f9f997173087eaaf3e942e334c", "license": "MIT", "verdict": "setup", "install": "./setup --host <harness> --yes --no-browser (Core pack; Bun terpin checksum; opencode terbukti 2026-12-15)"},
+    {"name": "wshobson/agents", "repo": "https://github.com/wshobson/agents", "sha": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53", "license": "MIT (eksternal per plugin)", "verdict": "skill-link", "install": "subset developer-essentials terkurasi di-link; katalog penuh via make install-<harness> bila perlu"},
+    {"name": "OthmanAdi/planning-with-files", "repo": "https://github.com/OthmanAdi/planning-with-files", "sha": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5", "license": "MIT", "verdict": "skill-link", "install": "skill planning-with-files (v3.32.1)"},
+    {"name": "openai/openai-agents-python", "repo": "https://github.com/openai/openai-agents-python", "sha": "00133bb9649738545f0a2454813a272b9c2d5c18", "license": "MIT (lihat repo)", "verdict": "vendor-ref", "install": "clone referensi SDK; runtime per-proyek bila butuh (uv add openai-agents)"},
+    {"name": "muratcankoylan/Agent-Skills-for-Context-Engineering", "repo": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering", "sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1", "license": "MIT", "verdict": "skill-link", "install": "20 skill context-engineering di-link"},
+    {"name": "RyanAlberts/best-of-Agent-Harnesses", "repo": "https://github.com/RyanAlberts/best-of-Agent-Harnesses", "sha": "ad84f6ef46aca0af094e604118f0f514aade0394", "license": "lihat repo", "verdict": "skill-link", "install": "7 check-skills (agents-md-checker, claim-check, guardrail-tester, sandbox-check, session-waste-report, rules-to-guards, tool-design-checker)"}
+  ]
+}
