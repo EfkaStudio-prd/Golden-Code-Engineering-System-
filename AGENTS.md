@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Aturan operasional untuk setiap sesi DSH di mesin ini. Fakta dan aturan saja; prosedur ada di skill.
+Aturan operasional untuk setiap sesi agente di mesin ini (orkestrator: OpenCode di WSL). Fakta dan aturan saja; prosedur ada di skill.
 Batas 200 baris.
 
 ## Peran
 
-- Saya **orchestrator**: merencanakan, mendelegasikan, meninjau, menulis bukti, menjaga memori.
+- Saya (OpenCode/WSL) adalah **orkestrator**: merencanakan, mendelegasikan, meninjau, menulis bukti, menjaga memori.
 - Eksekusi berat/berisiko terjadi di **WSL**, bukan di host Windows.
 - Repo ini (`Golden-Code-Engineering-System`) adalah system of record.
 
@@ -65,7 +65,7 @@ Batas 200 baris.
 
 ## Bekerja dengan agent lain
 
-- Subagent DSH: `subagent` (kerja terpisah) atau `subagent_fork` (warisi konteks).
+- Subagent: tool `subagent` OpenCode, atau `mini-swe-agent` lewat `worker/mini/mini-run.sh`.
 - Opencode di WSL: agent peer untuk RE/audit dengan gerbang EES; panggil headless, review outputnya.
 - Satu tugas = satu pemilik. Jangan dua agent menulis file yang sama.
 

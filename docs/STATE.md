@@ -1,6 +1,6 @@
 # STATE
 
-Last updated: 2026-12-14 by lead (Golden Code System).
+Last updated: 2026-12-15 by agent (opencode) — DSH di-uninstall atas permintaan user.
 
 | Item | Gate/status | Perubahan terakhir | Pertanyaan terbuka | Bukti |
 |---|---|---|---|---|
@@ -16,37 +16,40 @@ Last updated: 2026-12-14 by lead (Golden Code System).
 | plugin-shortlist-audit | DONE | 2026-12-14 gstack = referensi pola (bukan plugin); verification-receipt = source tak terbaca; context-mode = ditunda (YAGNI); 0 plugin terpasang | — | `docs/decisions/0005` |
 | opencode-upgrade | DONE | 2026-12-14 jalur resmi `opencode upgrade`: 2.5.1 sudah terbaru; EES doctor 13 PASS / 0 FAIL | — | `docs/decisions/0005` |
 | mini-swe-agent-subagent | PASS | 2026-12-14 mini 2.4.6 di WSL; wrapper `worker/mini/mini-run.sh`; key via WSLENV tanpa salinan di WSL; task 2/2 PASS | hanya untuk repo terpercaya (bukan sandbox) | `docs/decisions/0006`, `docs/evidence/phase-e-2026-12-14/` |
+| harness-landscape-tools | PASS (install/CLI) | 2026-12-15 Agent Reach 1.6.2 + Browser Use 1.0.12 di WSL; Agent Reach setup selesai | kanal reach online + browser/CDP task belum diuji | `docs/decisions/0007-harness-landscape-adoption.md`, `docs/evidence/harness-tools-install/2026-12-15.md` |
 | context-mode-audit | PASS | 2026-12-14 package.json + lisensi Elastic-2.0 diverifikasi; PASS masuk shortlist | — | `docs/decisions/0003-context-mode-audit.md` |
-| dsh-9router-local | PASS | 2026-12-14 route `routerku` DSH desktop → `http://127.0.0.1:20128/v1`; key di Windows env `ROUTERKU_API_KEY`; 8/8 alias terlihat | 297 ID vs 190 live; sesi panjang belum di-switch | `docs/evidence/dsh-9router-20261214/` |
+| dsh-uninstall | DONE | 2026-12-15 app DSH (`0.3.0-rc.2`), `~/.dsh`, dan runtime Electron dihapus; env `ROUTERKU_API_KEY` + key 9Router khusus DSH (`dsh-windows-2026-12`) dicabut; `~/.dsh` dibackup ke `~/backups/dsh-uninstall-20261215T0815/`. OpenCode + 9Router tetap aktif | rollback hanya dari backup | `docs/evidence/dsh-uninstall-20261215/` |
 | wsl-execution-plane | PLANNED | 2026-12-14 rencana H0–H5 ditulis | distro worker terpisah vs distro yang ada | `plan-sandbox-architecture-2026-12-13.md` |
 | plugin-community | TODO | 2026-12-14 semua repo terverifikasi ada | pilih ≤5 plugin, audit dulu | daftar di `docs/decisions/0002` |
 
 ## Now
 
-**Fase D + E selesai** — jembatan MCP hidup (`mcp__golden__*`) dan **mini-swe-agent 2.4.6**
-terpasang sebagai subagent WSL (loop test/fix/CI-CD di repo terpercaya; key via WSLENV, tanpa
-salinan di WSL). Pembagian kerja agent ada di `docs/decisions/0006`.
+**DSH sudah di-uninstall** — orkestrator utama sekarang OpenCode di WSL (tetap pakai 9Router).
+**Fase D + E selesai sebelumnya** — jembatan MCP (`mcp__golden__*`) dan **mini-swe-agent 2.4.6**
+terpasang sebagai subagent WSL. Pembagian kerja agent ada di `docs/decisions/0006`; penggantian
+DSH tercatat di `docs/decisions/0008`.
 
 ## Next three actions
 
 1. `doctor.ps1` anti-drift: cek REA versi+doctor, podman rootless + digest, bundle golden-bridge, skills 4/4, mini, git remote.
 2. Kasus RE pertama lewat pipeline baru (`re-intake` → `mcp__golden__sandbox_run` → REA) — butuh target dari user.
 3. Adopsi pola EES (`playbooks/`, `prompts/`, `teams/`) ke `skills/` saat ada kebutuhan nyata.
+4. Uji kanal Agent Reach/browser pada kebutuhan nyata; lanjutkan `doctor.ps1` anti-drift untuk tool WSL.
 
 ## Terpasang (terverifikasi)
 
 | Tool | Versi | Lokasi | Catatan |
 |---|---|---|---|
-| DSH | 0.2.2-rc.5 | Windows | profil `desktop`; provider 9Router local; `deepseek-flash` reasoning `max` |
 | REA | 7.1.0 | WSL `~/.local` | 285 tool MCP, protocol 2025-11-25 |
 | Opencode | 2.5.1 | WSL `~/.opencode/bin` | kit EES 2.0.0-rc.1 |
 | podman | 4.9.3 rootless | WSL | alpine digest pinned |
 | Ghidra | 12.2 | WSL `~/.ees/runtime` | headless teruji |
 | JADX | 1.5.7 | WSL `~/.ees/runtime` | MCP bridge teruji |
 | context-mode | 2.2.20 | Windows | Elastic-2.0; shortlist plugin pertama |
+| Agent Reach | 1.6.2 | WSL uv tool | setup PASS; kanal jaringan UNVERIFIED |
+| Browser Use | 1.0.12 (`browser-harness` 0.1.16) | WSL uv tool | CLI PASS; sesi browser NOT_RUN |
 
 ## Jangan disentuh
 
-- `app.asar` DSH (read-only).
-- `~/.dsh/profiles/desktop/cordis.patch.yml` — hanya edit dengan alasan dan backup.
+- Backup uninstall DSH `~/backups/dsh-uninstall-20261215T0815/` (mengandung kredensial DSH lama).
 - SSH key di WSL.
