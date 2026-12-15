@@ -43,7 +43,7 @@ semuanya tetap per-mesin, sesuai aturan di `AGENTS.md`.
 | OpenCode | `~/.config/opencode/skills/` | `--client opencode` | plugin git di `opencode.json` | `./setup --host opencode` | **Terbukti penuh 2026-12-15** (103 skill dirs) |
 | Codex | `~/.codex/skills/` | `--client codex` | marketplace `/plugins` | `./setup --host codex` | |
 | Claude Code | `~/.claude/skills/` | `--client claude_code` | `/plugin install superpowers@claude-plugins-official` | `./setup` (default) | |
-| Pi | `~/.pi/agent/skills/` | `--client pi` | `pi install git:github.com/obra/superpowers` | tidak didukung | skill markdown tetap bisa di-link manual |
+| Pi | `~/.pi/agent/skills/` | `--client pi` | `pi install git:github.com/obra/superpowers` | tidak didukung | **Terbukti 2026-12-15**: 67 skill + Superpowers package + REA MCP 285 tool; smoke `PI-GOLDEN-OK` jawab via provider 9Router |
 | Cursor | `~/.cursor/skills/` | `--client cursor` | marketplace | `./setup --host cursor` (experimental) | |
 | Copilot CLI | `~/.copilot/skills/` | `--client copilot_cli` | marketplace obra | `./setup --host copilot` (experimental) | |
 | Gemini CLI | `~/.gemini/skills/` | `--client gemini_cli` | extension | `./setup --host gemini` (experimental) | |
